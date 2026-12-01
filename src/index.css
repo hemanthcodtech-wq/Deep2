@@ -1,0 +1,198 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy-950: #061C35;
+  --color-navy-900: #073B70;
+  --color-navy-800: #0C4B8C;
+  --color-prime-green: #268C08;
+  --color-deep-green: #155D08;
+  --color-lime-accent: #8CD923;
+  --color-soft-green: #F0F9E7;
+  --color-cloud-grey: #F5F7FA;
+  --color-dark-text: #101828;
+  --color-secondary-text: #667085;
+  --color-border-light: #E4E7EC;
+
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --navy-950: #061C35;
+    --navy-900: #073B70;
+    --prime-green: #268C08;
+    --deep-green: #155D08;
+    --lime-accent: #8CD923;
+    --soft-green: #F0F9E7;
+    --cloud-grey: #F5F7FA;
+    --dark-text: #101828;
+    --secondary-text: #667085;
+    --border-light: #E4E7EC;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    color: var(--dark-text);
+    background-color: #FFFFFF;
+    scroll-behavior: auto;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    background-color: #FFFFFF;
+    color: var(--dark-text);
+    overflow-x: clip;
+    font-size: clamp(0.9375rem, 0.9rem + 0.2vw, 1.0625rem);
+    line-height: 1.65;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+    color: inherit;
+  }
+
+  /* Accessible keyboard focus indicators */
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid #268C08;
+    outline-offset: 2px;
+  }
+}
+
+/* Fluid editorial typography scale matching master spec */
+.text-hero-display {
+  font-size: clamp(2.25rem, 1.5rem + 3.6vw, 5.25rem);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+}
+
+.text-page-heading {
+  font-size: clamp(1.9rem, 1.35rem + 2.4vw, 3.85rem);
+  line-height: 1.08;
+  letter-spacing: -0.028em;
+}
+
+.text-section-heading {
+  font-size: clamp(1.65rem, 1.25rem + 1.8vw, 3.15rem);
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+}
+
+.text-card-heading {
+  font-size: clamp(1.125rem, 1.05rem + 0.45vw, 1.5rem);
+  line-height: 1.28;
+  letter-spacing: -0.015em;
+}
+
+.text-body-fluid {
+  font-size: clamp(0.9375rem, 0.9rem + 0.18vw, 1.125rem);
+  line-height: 1.68;
+}
+
+.container-prime {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 3vw, 3rem);
+}
+
+/* Lenis smooth scroll helpers */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Safe area bottom padding for mobile sticky action bar */
+.pb-safe-mobile {
+  padding-bottom: calc(5.25rem + env(safe-area-inset-bottom, 0px));
+}
+
+@media (min-width: 768px) {
+  .pb-safe-mobile {
+    padding-bottom: 0;
+  }
+}
+
+/* Subtle architectural grid background */
+.bg-architectural-grid {
+  background-image:
+    linear-gradient(to right, rgba(6, 28, 53, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(6, 28, 53, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.bg-architectural-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Hide horizontal scrollbar on filter bars while preserving scroll */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Premium CTA subtle light sheen sweep */
+.btn-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-sheen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  transform: translateX(-160%) skewX(-22deg);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.28),
+    transparent
+  );
+  transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.btn-sheen:hover::after {
+  transform: translateX(300%) skewX(-22deg);
+}
+
+/* Reduced motion safeguard */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
