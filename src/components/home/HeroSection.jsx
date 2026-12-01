@@ -320,7 +320,7 @@ export default function HeroSection() {
                     alt="PrimeDeepCleaning specialist in navy and green uniform holding cleaning equipment"
                     loading="eager"
                     fetchPriority="high"
-                    className="relative z-10 -mt-10 -mb-24 h-[620px] w-auto max-w-none object-contain drop-shadow-[0_20px_35px_rgba(0,0,0,0.45)] xl:-mt-14 xl:h-[670px]"
+                    className="relative z-10 -mt-10 -mb-32 h-[620px] w-auto max-w-none object-contain drop-shadow-[0_20px_35px_rgba(0,0,0,0.45)] xl:-mt-14 xl:-mb-36 xl:h-[670px]"
                   />
                 </motion.div>
               </div>
