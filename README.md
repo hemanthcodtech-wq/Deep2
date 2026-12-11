@@ -1,62 +1,98 @@
-# PrimeDeepCleaning — Web Application
+# PrimeDeepCleaning — Full-Stack Web Application
 
-Official responsive web platform for **PrimeDeepCleaning** (*Professional Deep Cleaning Services — Cleaner Spaces. Healthier Living.*), built with React, Vite, Tailwind CSS, React Router DOM, Framer Motion, GSAP ScrollTrigger, Lenis, React Hook Form, and Zod.
+Full-stack website and Admin Blog CMS for **PrimeDeepCleaning**, organized into a clean two-folder workspace:
 
-## Tech Stack
+- `client/` — React 19 + Vite + Tailwind CSS + Framer Motion + GSAP + Lenis frontend
+- `server/` — Node.js + Express + Neon PostgreSQL (`pg`) backend with JWT + HttpOnly cookie admin auth, blog publishing, and enquiry/quote persistence
 
-- **Framework:** React 19 + Vite
-- **Routing:** React Router DOM v7 (`BrowserRouter`, route-level `lazy()` + `Suspense`)
-- **Styling:** Tailwind CSS v4 with custom navy (`#061C35`, `#073B70`) and prime green (`#268C08`, `#8CD923`) design tokens and fluid `clamp()` typography
-- **Animations:** GSAP + ScrollTrigger, Lenis smooth scroll, Framer Motion (`AnimatePresence`, microinteractions, menus, accordions)
-- **Forms & Validation:** React Hook Form + Zod + React Hot Toast
-- **UI & Carousels:** Lucide React, Swiper.js
+## Folder Structure
+
+```text
+Deep2/
+├── client/                     # React + Vite frontend
+│   ├── public/                 # Static assets, service images, videos, sitemap, robots.txt
+│   ├── src/
+│   │   ├── api/                # adminApi.js, enquiryApi.js
+│   │   ├── components/         # Animations, home sections, header/footer, forms, SEO
+│   │   ├── context/            # AdminAuthContext.jsx, BlogsContext.jsx
+│   │   ├── data/               # Services, categories, blogs, FAQs
+│   │   ├── layouts/            # MainLayout.jsx
+│   │   ├── pages/              # Customer pages + /admin/login + /admin/blogs
+│   │   └── routes/             # AppRoutes.jsx
+│   ├── .env.example
+│   ├── vercel.json
+│   └── package.json
+├── server/                     # Node.js + Express + Neon DB backend
+│   ├── src/
+│   │   ├── db/                 # pool.js, initDb.js, seedAdmin.js
+│   │   ├── middleware/         # auth.js (requireAdmin)
+│   │   ├── routes/             # adminAuth.js, blogs.js, enquiries.js
+│   │   └── index.js            # Express server + /api/health
+│   ├── .env.example
+│   └── package.json
+└── package.json                # Root helper scripts
+```
 
 ## Getting Started
 
-1. **Install dependencies:**
-   ```bash
-   npm install
-   ```
+### 1. Install Dependencies
 
-2. **Configure environment variables:**
-   Copy `.env.example` to `.env` and fill in your public configuration:
-   ```bash
-   cp .env.example .env
-   ```
-   - `VITE_API_BASE_URL` — Base URL of your Express/Node enquiry API (e.g., `https://api.primedeepcleaning.com`).
-   - `VITE_SITE_URL` — Public canonical URL used for SEO metadata and `sitemap.xml` generation.
-   - `VITE_GOOGLE_MAPS_EMBED_URL` — Verified Google Maps embed iframe `src` URL.
+```bash
+npm run install:all
+```
 
-3. **Run local development server:**
-   ```bash
-   npm run dev
-   ```
+### 2. Configure Environment Variables
 
-4. **Generate sitemap & build for production:**
-   ```bash
-   npm run build
-   ```
+Copy the templates and configure local secrets:
 
-5. **Lint check:**
-   ```bash
-   npm run lint
-   ```
+- `server/.env` (from `server/.env.example`):
+  - `PORT=5050`
+  - `CORS_ORIGIN=http://localhost:5173`
+  - `DATABASE_URL` — Neon PostgreSQL connection string (`?sslmode=require`)
+  - `JWT_SECRET` — Strong random secret for signing admin tokens
+  - `ADMIN_NAME`, `ADMIN_EMAIL`, `ADMIN_PASSWORD` — Initial admin credentials for `db:seed-admin`
+  - `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`, `CLOUDINARY_UPLOAD_FOLDER` — Cloudinary credentials for Admin image & video uploads
+- `client/.env` (from `client/.env.example`):
+  - `VITE_API_BASE_URL=http://localhost:5050`
+  - `VITE_SITE_URL=http://localhost:5173`
 
-## Centralised Business Configuration
+> Never expose `DATABASE_URL`, `JWT_SECRET`, or admin passwords in `client/` or `VITE_*` variables. `.env` and `.env.*` (except `.env.example`) are ignored via `.gitignore`.
 
-Before going live, verify and update the business details in:
-- `src/config/business.js` — Phone, WhatsApp number, email, office address, business hours, service areas, and `stats.isConfirmed` flag.
-- `src/data/testimonials.js` — Toggle `isVerifiedReviewsAvailable: true` and populate verified customer reviews.
-- `src/pages/PrivacyPolicy.jsx` & `src/pages/Terms.jsx` — Confirm business-specific legal clauses marked for client review.
+### 3. Initialize Neon PostgreSQL & Seed Admin Account
 
-## Enquiry API Contract
+```bash
+npm run db:init
+npm run db:seed-admin
+```
 
-Forms post JSON payloads to:
-- `POST ${VITE_API_BASE_URL}/api/enquiries`
-- `POST ${VITE_API_BASE_URL}/api/quote-requests`
+This creates the `admin_users`, `blogs`, `enquiries`, and `quote_requests` tables in Neon and upserts the configured admin user with a `bcryptjs` password hash.
 
-Expected success JSON response: `{ "success": true }`. If `VITE_API_BASE_URL` is unset or unreachable, the frontend preserves entered form data and presents direct Phone/WhatsApp options instead of showing a false confirmation.
+### 4. Run Locally
 
-## Deployment (Vercel / Static SPA Hosts)
+Start the backend API (`http://localhost:5050`) and frontend dev server (`http://localhost:5173`) in separate terminals:
 
-`vercel.json` is preconfigured with SPA fallback rewrites (`/(.*) -> /index.html`), immutable caching for `/images/*`, and security headers (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`).
+```bash
+npm run dev:server
+npm run dev:client
+```
+
+## Key Routes & API Endpoints
+
+### Frontend Routes
+- Customer pages: `/`, `/services`, `/services/:category`, `/services/:category/:slug`, `/about-us`, `/blog`, `/blog/:slug`, `/contact-us`, `/get-a-quote`, `/privacy-policy`, `/terms-and-conditions`
+- Admin routes: `/admin/login`, `/admin/blogs`
+
+### Backend Endpoints
+- `GET /api/health` — Database connectivity check
+- `POST /api/admin/login`, `GET /api/admin/me`, `POST /api/admin/logout` — Admin authentication
+- `GET /api/blogs`, `GET /api/blogs/:slug` — Public customer blog feed
+- `GET /api/admin/uploads/status`, `POST /api/admin/uploads` — Admin-protected Cloudinary image & video uploads
+- `GET /api/admin/blogs`, `POST /api/admin/blogs`, `DELETE /api/admin/blogs/:id` — Admin-protected blog CRUD
+- `POST /api/enquiries`, `POST /api/quote-requests` (+ admin `GET` endpoints) — Enquiry & quote logging
+
+## Build & Lint (Client)
+
+```bash
+npm run lint:client
+npm run build:client
+```

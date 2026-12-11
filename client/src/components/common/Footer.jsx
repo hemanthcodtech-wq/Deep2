@@ -156,6 +156,9 @@ export default function Footer() {
             <Link to="/terms-and-conditions" className="transition-colors hover:text-[#8CD923]">
               Terms and Conditions
             </Link>
+            <Link to="/admin/login" className="transition-colors hover:text-[#8CD923]">
+              Admin Login
+            </Link>
           </div>
         </div>
       </div>

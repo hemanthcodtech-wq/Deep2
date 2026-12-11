@@ -1,7 +1,8 @@
 import { lazy, Suspense } from 'react';
-import { Route, Routes } from 'react-router-dom';
+import { Navigate, Route, Routes } from 'react-router-dom';
 import MainLayout from '../layouts/MainLayout';
 import PageLoader from '../components/common/PageLoader';
+import RequireAdminAuth from '../components/auth/RequireAdminAuth';
 
 const Home = lazy(() => import('../pages/Home'));
 const Services = lazy(() => import('../pages/Services'));
@@ -14,6 +15,8 @@ const Contact = lazy(() => import('../pages/Contact'));
 const GetQuote = lazy(() => import('../pages/GetQuote'));
 const PrivacyPolicy = lazy(() => import('../pages/PrivacyPolicy'));
 const Terms = lazy(() => import('../pages/Terms'));
+const AdminLogin = lazy(() => import('../pages/AdminLogin'));
+const AdminBlogs = lazy(() => import('../pages/AdminBlogs'));
 const NotFound = lazy(() => import('../pages/NotFound'));
 
 function SuspenseWrap({ children }) {
@@ -153,6 +156,27 @@ export default function AppRoutes() {
           }
         />
       </Route>
+
+      {/* Admin-Only Routes */}
+      <Route path="/admin" element={<Navigate to="/admin/blogs" replace />} />
+      <Route
+        path="/admin/login"
+        element={
+          <SuspenseWrap>
+            <AdminLogin />
+          </SuspenseWrap>
+        }
+      />
+      <Route
+        path="/admin/blogs"
+        element={
+          <RequireAdminAuth>
+            <SuspenseWrap>
+              <AdminBlogs />
+            </SuspenseWrap>
+          </RequireAdminAuth>
+        }
+      />
     </Routes>
   );
 }

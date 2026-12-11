@@ -1,11 +1,31 @@
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Calendar, Clock } from 'lucide-react';
 import { BLOG_POSTS } from '../../data/blogs';
+import { fetchPublicBlogs, isAdminApiConfigured } from '../../api/adminApi';
 import TextReveal from '../animations/TextReveal';
 import { StaggerContainer, StaggerItem } from '../animations/StaggerContainer';
 
 export default function LatestBlogsSection() {
-  const featured = BLOG_POSTS.filter((p) => p.featured).slice(0, 3);
+  const apiEnabled = isAdminApiConfigured();
+  const [posts, setPosts] = useState(() =>
+    apiEnabled ? [] : BLOG_POSTS.filter((p) => p.featured).slice(0, 3)
+  );
+
+  useEffect(() => {
+    if (!apiEnabled) return;
+    let active = true;
+    fetchPublicBlogs().then((remote) => {
+      if (active) setPosts(remote.slice(0, 3));
+    });
+    return () => {
+      active = false;
+    };
+  }, [apiEnabled]);
+
+  if (posts.length === 0) {
+    return null;
+  }
 
   return (
     <section className="bg-white py-16 sm:py-24">
@@ -32,13 +52,13 @@ export default function LatestBlogsSection() {
         </div>
 
         <StaggerContainer className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
-          {featured.map((post) => (
+          {posts.map((post) => (
             <StaggerItem key={post.id}>
               <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#E4E7EC] bg-white transition-all duration-300 hover:-translate-y-1 hover:border-[#268C08]/40 hover:shadow-xl">
                 <Link
                   to={`/blog/${post.slug}`}
                   data-cursor="View"
-                  className="relative block w-full shrink-0 aspect-[16/10] overflow-hidden bg-[#F5F7FA]"
+                  className="relative block aspect-[16/10] w-full shrink-0 overflow-hidden bg-[#F5F7FA]"
                 >
                   <img
                     src={post.image}

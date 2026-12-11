@@ -8,6 +8,45 @@ export const BLOG_CATEGORIES = [
   'Videos',
 ];
 
+export const BLOG_PHOTO_GALLERY = [
+  {
+    id: 'gal-1',
+    src: '/images/services/res-villa.jpg',
+    title: 'Villa Living Room Deep Clean',
+    category: 'Residential',
+  },
+  {
+    id: 'gal-2',
+    src: '/images/ba/kitchen-after.jpg',
+    title: 'Kitchen Hood & Backsplash Finish',
+    category: 'Kitchen Care',
+  },
+  {
+    id: 'gal-3',
+    src: '/images/ba/bathroom-after.jpg',
+    title: 'Glass Shower & Chrome Descaling',
+    category: 'Bathroom Care',
+  },
+  {
+    id: 'gal-4',
+    src: '/images/services/com-office.jpg',
+    title: 'IT Park Lobby & Glass Partitions',
+    category: 'Commercial',
+  },
+  {
+    id: 'gal-5',
+    src: '/images/services/ind-warehouse.jpg',
+    title: 'Warehouse Floor Scrubber Care',
+    category: 'Industrial',
+  },
+  {
+    id: 'gal-6',
+    src: '/images/services/hlt-hospital.jpg',
+    title: 'Clinic & Hospital Corridor Hygiene',
+    category: 'Healthcare',
+  },
+];
+
 export const BLOG_POSTS = [
   {
     id: 'blog-1',
@@ -21,6 +60,23 @@ export const BLOG_POSTS = [
     isVideo: false,
     videoDuration: null,
     image: '/images/service-residential.jpg',
+    gallery: [
+      {
+        src: '/images/services/res-2bhk.jpg',
+        alt: 'Bright deep-cleaned living and dining apartment',
+        caption: 'Top-to-bottom dusting keeps open living and dining spaces crisp longer.',
+      },
+      {
+        src: '/images/about-equipment.jpg',
+        alt: 'HEPA vacuum and color-coded microfiber cloths',
+        caption: 'Segregated microfiber cloths prevent cross-room residue transfer.',
+      },
+      {
+        src: '/images/ba/bathroom-after.jpg',
+        alt: 'Spotless glass shower enclosure after descaling',
+        caption: 'Mild neutral-pH descaling preserves chrome and tempered glass.',
+      },
+    ],
     author: {
       name: 'PrimeDeepCleaning Editorial Team',
       role: 'Residential Hygiene Specialists',
@@ -81,9 +137,32 @@ export const BLOG_POSTS = [
     dateFormatted: 'Oct 28, 2026',
     readingTime: '5 min read',
     featured: true,
-    isVideo: false,
-    videoDuration: null,
+    isVideo: true,
+    videoDuration: '0:10',
+    video: {
+      src: '/videos/sofa-deep-cleaning-results.mp4',
+      poster: '/images/ba/sofa-after.jpg',
+      duration: '0:10',
+      caption: 'Illustrative process reel: dry HEPA extraction and low-moisture upholstery care.',
+    },
     image: '/images/ba/sofa-after.jpg',
+    gallery: [
+      {
+        src: '/images/ba/sofa-before.jpg',
+        alt: 'Beige sofa upholstery showing dust and dullness before deep clean',
+        caption: 'Before: embedded dust and surface spots on living room fabric cushions.',
+      },
+      {
+        src: '/images/ba/sofa-after.jpg',
+        alt: 'Clean bright beige sofa after deep cleaning',
+        caption: 'After: brightened weave and refreshed upholstery texture.',
+      },
+      {
+        src: '/images/services/res-1bhk.jpg',
+        alt: 'Refreshed modern apartment living area sofa',
+        caption: 'Completed living room upholstery care ready for use.',
+      },
+    ],
     author: {
       name: 'PrimeDeepCleaning Editorial Team',
       role: 'Upholstery Care Desk',
@@ -128,6 +207,23 @@ export const BLOG_POSTS = [
     isVideo: false,
     videoDuration: null,
     image: '/images/about-team.jpg',
+    gallery: [
+      {
+        src: '/images/hero-specialist.jpg',
+        alt: 'Uniformed specialist with steam wand',
+        caption: 'Trained specialists arrive equipped for room-by-room detailing.',
+      },
+      {
+        src: '/images/services/res-3bhk.jpg',
+        alt: 'Clean spacious 3 BHK living room',
+        caption: 'Floor care and window-track vacuuming across spacious living zones.',
+      },
+      {
+        src: '/images/ba/floor-after.jpg',
+        alt: 'Gleaming hardwood residential floor after deep clean',
+        caption: 'Streak-free microfiber finishing across wood, marble, and vitrified tiles.',
+      },
+    ],
     author: {
       name: 'PrimeDeepCleaning Operations',
       role: 'Field Supervision Team',
@@ -176,9 +272,27 @@ export const BLOG_POSTS = [
     dateFormatted: 'Sep 26, 2026',
     readingTime: '5 min read',
     featured: false,
-    isVideo: false,
-    videoDuration: null,
+    isVideo: true,
+    videoDuration: '0:10',
+    video: {
+      src: '/videos/commercial-office-refresh.mp4',
+      poster: '/images/services/com-office.jpg',
+      duration: '0:10',
+      caption: 'Commercial workstation, acoustic glass, and lobby deep cleaning walkthrough.',
+    },
     image: '/images/service-commercial.jpg',
+    gallery: [
+      {
+        src: '/images/services/com-office.jpg',
+        alt: 'Gleaming corporate IT park lobby',
+        caption: 'Polished stone reception floors and glass facades.',
+      },
+      {
+        src: '/images/services/com-coworking.jpg',
+        alt: 'Clean modern co-working desks and seating',
+        caption: 'Workstations and task chairs refreshed outside office hours.',
+      },
+    ],
     author: {
       name: 'PrimeDeepCleaning Commercial Desk',
       role: 'Facility Services',
@@ -216,6 +330,18 @@ export const BLOG_POSTS = [
     isVideo: false,
     videoDuration: null,
     image: '/images/service-healthcare.jpg',
+    gallery: [
+      {
+        src: '/images/services/hlt-hospital.jpg',
+        alt: 'Clean modern hospital corridor and reception glass',
+        caption: 'Strict zone separation across waiting rooms and consultation corridors.',
+      },
+      {
+        src: '/images/services/hlt-clinic.jpg',
+        alt: 'Spotless outpatient clinic suite',
+        caption: 'After-OPD deep cleaning tailored to outpatient clinic schedules.',
+      },
+    ],
     author: {
       name: 'PrimeDeepCleaning Operations',
       role: 'Facility Hygiene Standards',
@@ -251,16 +377,39 @@ export const BLOG_POSTS = [
     readingTime: '4 min read',
     featured: false,
     isVideo: true,
-    videoDuration: null,
+    videoDuration: '0:10',
+    video: {
+      src: '/videos/kitchen-degreasing-walkthrough.mp4',
+      poster: '/images/ba/kitchen-after.jpg',
+      duration: '0:10',
+      caption: 'Illustrative process video: steam degreasing on kitchen tiles, hood, and sink fixtures.',
+    },
     image: '/images/ba/kitchen-after.jpg',
+    gallery: [
+      {
+        src: '/images/ba/kitchen-before.jpg',
+        alt: 'Kitchen backsplash with grease residue before cleaning',
+        caption: 'Before: cooking oil mist and residue along subway tile backsplash.',
+      },
+      {
+        src: '/images/ba/kitchen-after.jpg',
+        alt: 'Spotless modern kitchen backsplash and hood after cleaning',
+        caption: 'After: restored stainless hood and grout-clean backsplash.',
+      },
+      {
+        src: '/images/ba/bathroom-after.jpg',
+        alt: 'Clean bathroom shower glass and vanity',
+        caption: 'Mineral scale lifted cleanly from glass enclosures and chrome taps.',
+      },
+    ],
     author: {
       name: 'PrimeDeepCleaning Training Team',
       role: 'Process Demonstration',
     },
     excerpt:
-      'A visual breakdown of how steam detailing, non-scratch pads, and surface-safe descalers restore kitchen backsplashes and shower glass.',
+      'Watch how steam detailing, non-scratch pads, and surface-safe descalers restore kitchen backsplashes and shower glass.',
     introduction:
-      'Grease vapour in Indian kitchens and hard-water mineral rings in bathrooms are two of the toughest household cleaning challenges. Here is how our specialists break them down safely.',
+      'Grease vapour in Indian kitchens and hard-water mineral rings in bathrooms are two of the toughest household cleaning challenges. Watch the walkthrough video and step-by-step guide below.',
     sections: [
       {
         id: 'steam-and-degrease',
