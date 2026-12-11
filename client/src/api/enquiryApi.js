@@ -1,6 +1,5 @@
 import { getWhatsAppUrl } from '../config/business';
-
-const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/+$/, '');
+import { API_BASE_URL } from '../config/api';
 
 function sendBestEffortWebhook(endpoint, payload) {
   if (!API_BASE_URL) return;

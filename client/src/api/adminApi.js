@@ -1,4 +1,5 @@
-const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/+$/, '');
+import { API_BASE_URL } from '../config/api';
+
 const TOKEN_KEY = 'pdc_admin_token';
 const USER_KEY = 'pdc_admin_user';
 
@@ -249,11 +250,98 @@ export async function fetchUploadStatus() {
   }
 }
 
-export function uploadAdminMedia(file, { onProgress } = {}) {
-  if (!API_BASE_URL) {
-    return Promise.reject(new Error('Backend API is not connected (VITE_API_BASE_URL).'));
+const VERCEL_SAFE_MULTER_BYTES = 4 * 1024 * 1024; // Avoid Vercel 4.5 MB serverless body limit
+
+function formatDurationSeconds(seconds) {
+  if (typeof seconds !== 'number' || !Number.isFinite(seconds) || seconds <= 0) return null;
+  const rounded = Math.round(seconds);
+  const mins = Math.floor(rounded / 60);
+  const secs = rounded % 60;
+  return `${mins}:${String(secs).padStart(2, '0')}`;
+}
+
+async function uploadViaSignedCloudinary(file, { onProgress } = {}) {
+  const token = getStoredAdminToken();
+  const isVideo = file.type.startsWith('video/');
+
+  const sigRes = await fetch(`${API_BASE_URL}/api/admin/uploads/signature`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Accept: 'application/json',
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+    },
+    credentials: 'include',
+    body: JSON.stringify({ resourceType: isVideo ? 'video' : 'image' }),
+  });
+
+  const sigData = await sigRes.json().catch(() => null);
+  if (!sigRes.ok || !sigData?.success) {
+    throw new Error(sigData?.message || 'Unable to authorize direct Cloudinary upload.');
   }
 
+  return new Promise((resolve, reject) => {
+    const xhr = new XMLHttpRequest();
+    const formData = new FormData();
+    formData.append('file', file);
+    formData.append('api_key', sigData.apiKey);
+    formData.append('timestamp', String(sigData.timestamp));
+    formData.append('signature', sigData.signature);
+    formData.append('folder', sigData.folder);
+
+    xhr.open(
+      'POST',
+      `https://api.cloudinary.com/v1_1/${encodeURIComponent(sigData.cloudName)}/${sigData.resourceType}/upload`,
+      true
+    );
+
+    xhr.upload.onprogress = (event) => {
+      if (event.lengthComputable && typeof onProgress === 'function') {
+        const pct = Math.min(100, Math.round((event.loaded / event.total) * 100));
+        onProgress(pct);
+      }
+    };
+
+    xhr.onload = () => {
+      let result = null;
+      try {
+        result = JSON.parse(xhr.responseText);
+      } catch {
+        result = null;
+      }
+
+      if (xhr.status >= 200 && xhr.status < 300 && result?.secure_url) {
+        const posterUrl =
+          result.resource_type === 'video'
+            ? result.secure_url.replace(/\.[^/.]+$/, '.jpg')
+            : null;
+        resolve({
+          url: result.secure_url,
+          publicId: result.public_id,
+          resourceType: result.resource_type,
+          format: result.format,
+          width: result.width,
+          height: result.height,
+          bytes: result.bytes,
+          duration: result.duration || null,
+          formattedDuration:
+            result.resource_type === 'video' ? formatDurationSeconds(result.duration) : null,
+          posterUrl,
+        });
+      } else {
+        reject(new Error(result?.error?.message || 'Direct Cloudinary upload failed.'));
+      }
+    };
+
+    xhr.onerror = () => {
+      reject(new Error('Network error during direct Cloudinary upload.'));
+    };
+
+    xhr.send(formData);
+  });
+}
+
+function uploadViaMulterServer(file, { onProgress } = {}) {
   return new Promise((resolve, reject) => {
     const xhr = new XMLHttpRequest();
     const formData = new FormData();
@@ -275,6 +363,13 @@ export function uploadAdminMedia(file, { onProgress } = {}) {
     };
 
     xhr.onload = () => {
+      if (xhr.status === 413) {
+        const err = new Error('PAYLOAD_TOO_LARGE');
+        err.code = 413;
+        reject(err);
+        return;
+      }
+
       let data = null;
       try {
         data = JSON.parse(xhr.responseText);
@@ -295,6 +390,25 @@ export function uploadAdminMedia(file, { onProgress } = {}) {
 
     xhr.send(formData);
   });
+}
+
+export async function uploadAdminMedia(file, { onProgress } = {}) {
+  if (!API_BASE_URL) {
+    throw new Error('Backend API is not connected (VITE_API_BASE_URL).');
+  }
+
+  if (file.size > VERCEL_SAFE_MULTER_BYTES) {
+    return uploadViaSignedCloudinary(file, { onProgress });
+  }
+
+  try {
+    return await uploadViaMulterServer(file, { onProgress });
+  } catch (err) {
+    if (err?.code === 413) {
+      return uploadViaSignedCloudinary(file, { onProgress });
+    }
+    throw err;
+  }
 }
 
 export async function deleteAdminMedia({ publicId, resourceType = 'image' }) {

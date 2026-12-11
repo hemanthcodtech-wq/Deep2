@@ -13,27 +13,81 @@ import { isCloudinaryConfigured } from './config/cloudinary.js';
 
 const app = express();
 const PORT = Number(process.env.PORT || 5050);
+const DEFAULT_ORIGINS = [
+  'http://localhost:5173',
+  'http://localhost:4173',
+  'https://deep2-xi.vercel.app',
+];
 
-const allowedOrigins = (process.env.CORS_ORIGIN || 'http://localhost:5173')
+const configuredOrigins = (process.env.CORS_ORIGIN || '')
   .split(',')
-  .map((o) => o.trim())
+  .map((o) => o.trim().replace(/\/+$/, ''))
   .filter(Boolean);
 
+const allowedOrigins = new Set([...DEFAULT_ORIGINS, ...configuredOrigins]);
+
+function isOriginAllowed(origin) {
+  if (!origin) return true;
+  const normalized = origin.replace(/\/+$/, '');
+  if (allowedOrigins.has(normalized)) return true;
+  // Support Vercel preview deployments for this frontend project
+  if (/^https:\/\/deep2-[a-z0-9-]+\.vercel\.app$/i.test(normalized)) return true;
+  return false;
+}
+
 app.set('trust proxy', 1);
-app.use(helmet());
+app.use(
+  helmet({
+    crossOriginResourcePolicy: { policy: 'cross-origin' },
+  })
+);
 app.use(
   cors({
     origin(origin, callback) {
-      if (!origin || allowedOrigins.includes(origin)) {
+      if (isOriginAllowed(origin)) {
         return callback(null, true);
       }
-      return callback(new Error('Not allowed by CORS'));
+      const err = new Error(`Origin not allowed by CORS: ${origin}`);
+      err.status = 403;
+      return callback(err);
     },
     credentials: true,
+    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization'],
   })
 );
-app.use(express.json({ limit: '1mb' }));
+app.use(express.json({ limit: '2mb' }));
 app.use(cookieParser());
+
+let dbInitPromise = null;
+function ensureDatabaseInitialized() {
+  if (!dbInitPromise) {
+    dbInitPromise = initDatabase().catch((err) => {
+      dbInitPromise = null;
+      throw err;
+    });
+  }
+  return dbInitPromise;
+}
+
+app.use('/api', async (_req, _res, next) => {
+  try {
+    await ensureDatabaseInitialized();
+    return next();
+  } catch (err) {
+    return next(err);
+  }
+});
+
+app.get('/', (_req, res) => {
+  res.json({
+    success: true,
+    service: 'PrimeDeepCleaning Backend API',
+    status: 'ok',
+    frontend: 'https://deep2-xi.vercel.app',
+    health: '/api/health',
+  });
+});
 
 app.get('/api/health', async (_req, res) => {
   try {
@@ -43,6 +97,7 @@ app.get('/api/health', async (_req, res) => {
       status: 'ok',
       database: 'connected',
       cloudinary: isCloudinaryConfigured(),
+      environment: process.env.VERCEL ? 'vercel' : process.env.NODE_ENV || 'development',
     });
   } catch (err) {
     res.status(500).json({ success: false, status: 'error', message: err.message });
@@ -59,27 +114,34 @@ app.use((err, _req, res, _next) => {
   const status = err.status || 500;
   res.status(status).json({
     success: false,
-    message: process.env.NODE_ENV === 'production' ? 'Internal server error' : err.message,
+    message:
+      process.env.NODE_ENV === 'production' && status >= 500
+        ? 'Internal server error'
+        : err.message,
   });
 });
 
-initDatabase()
-  .then(() => {
-    const server = app.listen(PORT, () => {
-      console.log(`PrimeDeepCleaning server listening on http://localhost:${PORT}`);
-    });
-    server.on('error', (err) => {
-      if (err.code === 'EADDRINUSE') {
-        console.error(
-          `Port ${PORT} is already in use. Update PORT in server/.env (and VITE_API_BASE_URL in client/.env) or stop the process using port ${PORT}.`
-        );
-      } else {
-        console.error('Server failed to start:', err);
-      }
+if (!process.env.VERCEL) {
+  ensureDatabaseInitialized()
+    .then(() => {
+      const server = app.listen(PORT, () => {
+        console.log(`PrimeDeepCleaning server listening on http://localhost:${PORT}`);
+      });
+      server.on('error', (err) => {
+        if (err.code === 'EADDRINUSE') {
+          console.error(
+            `Port ${PORT} is already in use. Update PORT in server/.env (and VITE_API_BASE_URL in client/.env) or stop the process using port ${PORT}.`
+          );
+        } else {
+          console.error('Server failed to start:', err);
+        }
+        process.exit(1);
+      });
+    })
+    .catch((err) => {
+      console.error('Failed to initialize Neon PostgreSQL schema:', err);
       process.exit(1);
     });
-  })
-  .catch((err) => {
-    console.error('Failed to initialize Neon PostgreSQL schema:', err);
-    process.exit(1);
-  });
+}
+
+export default app;

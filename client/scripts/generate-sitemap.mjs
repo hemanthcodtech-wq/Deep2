@@ -4,7 +4,7 @@ import { SERVICE_CATEGORIES } from '../src/data/categories.js';
 import { SERVICES } from '../src/data/services.js';
 import { BLOG_POSTS } from '../src/data/blogs.js';
 
-const SITE_URL = (process.env.VITE_SITE_URL || 'https://primedeepcleaning.com').replace(/\/+$/, '');
+const SITE_URL = (process.env.VITE_SITE_URL || 'https://deep2-xi.vercel.app').replace(/\/+$/, '');
 const today = new Date().toISOString().split('T')[0];
 
 const staticRoutes = [

@@ -47,7 +47,7 @@ Copy the templates and configure local secrets:
 
 - `server/.env` (from `server/.env.example`):
   - `PORT=5050`
-  - `CORS_ORIGIN=http://localhost:5173`
+  - `CORS_ORIGIN=http://localhost:5173,https://deep2-xi.vercel.app`
   - `DATABASE_URL` — Neon PostgreSQL connection string (`?sslmode=require`)
   - `JWT_SECRET` — Strong random secret for signing admin tokens
   - `ADMIN_NAME`, `ADMIN_EMAIL`, `ADMIN_PASSWORD` — Initial admin credentials for `db:seed-admin`
@@ -86,8 +86,8 @@ npm run dev:client
 - `GET /api/health` — Database connectivity check
 - `POST /api/admin/login`, `GET /api/admin/me`, `POST /api/admin/logout` — Admin authentication
 - `GET /api/blogs`, `GET /api/blogs/:slug` — Public customer blog feed
-- `GET /api/admin/uploads/status`, `POST /api/admin/uploads` — Admin-protected Cloudinary image & video uploads
-- `GET /api/admin/blogs`, `POST /api/admin/blogs`, `DELETE /api/admin/blogs/:id` — Admin-protected blog CRUD
+- `GET /api/admin/uploads/status`, `POST /api/admin/uploads`, `POST /api/admin/uploads/signature`, `DELETE /api/admin/uploads` — Admin-protected Cloudinary image & video uploads (Multer + signed direct upload for large videos)
+- `GET /api/admin/blogs`, `POST /api/admin/blogs`, `PUT /api/admin/blogs/:id`, `DELETE /api/admin/blogs/:id` — Admin-protected blog CRUD
 - `POST /api/enquiries`, `POST /api/quote-requests` (+ admin `GET` endpoints) — Enquiry & quote logging
 
 ## Build & Lint (Client)
@@ -96,3 +96,12 @@ npm run dev:client
 npm run lint:client
 npm run build:client
 ```
+
+## Production Deployment (Vercel)
+
+- **Frontend (`client/`)**: `https://deep2-xi.vercel.app/`
+  - Root Directory: `client`
+  - Environment Variables: `VITE_API_BASE_URL=https://deep2-qpbx.vercel.app`, `VITE_SITE_URL=https://deep2-xi.vercel.app`
+- **Backend (`server/`)**: `https://deep2-qpbx.vercel.app/`
+  - Root Directory: `server` (uses `server/vercel.json` and `server/api/index.js`)
+  - Environment Variables: `DATABASE_URL`, `JWT_SECRET`, `CORS_ORIGIN=https://deep2-xi.vercel.app`, `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`, `CLOUDINARY_UPLOAD_FOLDER=primedeepcleaning`

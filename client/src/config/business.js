@@ -6,7 +6,7 @@ export const BUSINESS_CONFIG = {
   brandName: 'PrimeDeepCleaning',
   primaryTagline: 'Professional Deep Cleaning Services',
   secondaryTagline: 'Cleaner Spaces. Healthier Living.',
-  domain: import.meta.env.VITE_SITE_URL || 'https://primedeepcleaning.com',
+  domain: (import.meta.env.VITE_SITE_URL || 'https://deep2-xi.vercel.app').replace(/\/+$/, ''),
   offersFreeQuote: true,
 
   // Contact details marked as sample placeholders until confirmed by client

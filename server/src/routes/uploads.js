@@ -61,6 +61,41 @@ router.get('/status', requireAdmin, (_req, res) => {
   });
 });
 
+// Signed direct Cloudinary upload parameters (prevents Vercel 4.5 MB payload limit on HD videos)
+router.post('/signature', requireAdmin, (req, res) => {
+  const client = getConfiguredCloudinary();
+  if (!client) {
+    return res.status(503).json({
+      success: false,
+      message:
+        'Cloudinary is not configured yet. Add CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, and CLOUDINARY_API_SECRET in server/.env.',
+    });
+  }
+
+  const { cloudinary, folder } = client;
+  const { cloudName, apiKey, apiSecret } = getCloudinaryConfig();
+  const isVideo = req.body?.resourceType === 'video';
+  const subfolder = isVideo ? `${folder}/blogs/videos` : `${folder}/blogs/images`;
+  const timestamp = Math.round(Date.now() / 1000);
+
+  const paramsToSign = {
+    folder: subfolder,
+    timestamp,
+  };
+
+  const signature = cloudinary.utils.api_sign_request(paramsToSign, apiSecret);
+
+  return res.json({
+    success: true,
+    cloudName,
+    apiKey,
+    timestamp,
+    signature,
+    folder: subfolder,
+    resourceType: isVideo ? 'video' : 'image',
+  });
+});
+
 // Admin image or video upload -> Cloudinary
 router.post('/', requireAdmin, (req, res, next) => {
   if (!isCloudinaryConfigured()) {

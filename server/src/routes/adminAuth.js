@@ -21,6 +21,18 @@ const loginSchema = z.object({
   password: z.string().min(6, 'Password required.'),
 });
 
+const isSecureProduction =
+  process.env.NODE_ENV === 'production' || Boolean(process.env.VERCEL);
+
+function getCookieOptions() {
+  return {
+    httpOnly: true,
+    sameSite: isSecureProduction ? 'none' : 'lax',
+    secure: isSecureProduction,
+    maxAge: 12 * 60 * 60 * 1000,
+  };
+}
+
 router.post('/login', loginLimiter, async (req, res, next) => {
   try {
     const parsed = loginSchema.safeParse(req.body);
@@ -53,12 +65,7 @@ router.post('/login', loginLimiter, async (req, res, next) => {
       { expiresIn: '12h' }
     );
 
-    res.cookie(ADMIN_COOKIE_NAME, token, {
-      httpOnly: true,
-      sameSite: 'lax',
-      secure: process.env.NODE_ENV === 'production',
-      maxAge: 12 * 60 * 60 * 1000,
-    });
+    res.cookie(ADMIN_COOKIE_NAME, token, getCookieOptions());
 
     return res.json({
       success: true,
@@ -83,11 +90,8 @@ router.get('/me', requireAdmin, (req, res) => {
 });
 
 router.post('/logout', (_req, res) => {
-  res.clearCookie(ADMIN_COOKIE_NAME, {
-    httpOnly: true,
-    sameSite: 'lax',
-    secure: process.env.NODE_ENV === 'production',
-  });
+  const { maxAge: _maxAge, ...clearOpts } = getCookieOptions();
+  res.clearCookie(ADMIN_COOKIE_NAME, clearOpts);
   return res.json({ success: true });
 });
 
