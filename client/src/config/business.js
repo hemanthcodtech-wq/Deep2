@@ -11,9 +11,9 @@ export const BUSINESS_CONFIG = {
 
   // Contact details marked as sample placeholders until confirmed by client
   contact: {
-    phoneDisplay: '+91 98765 43210',
-    phoneHref: 'tel:+919876543210',
-    whatsappNumber: '919876543210',
+    phoneDisplay: '+91 90306 36433',
+    phoneHref: 'tel:+919030636433',
+    whatsappNumber: '919030636433',
     whatsappMessage:
       'Hello Vijay Laxmi Deep Cleaning, I would like to enquire about deep cleaning services.',
     email: 'hello@vijaylaxmideepcleaning.com',

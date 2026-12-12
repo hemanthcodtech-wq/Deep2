@@ -19,7 +19,7 @@ const contactSchema = z.object({
     .trim()
     .transform((v) => v.replace(/\s+/g, ''))
     .refine((v) => indianPhoneRegex.test(v), {
-      message: 'Please enter a valid 10-digit Indian mobile number (e.g., +91 9876543210).',
+      message: 'Please enter a valid 10-digit Indian mobile number (e.g., +91 9030636433).',
     }),
   email: z.string().trim().email('Please enter a valid email address.'),
   serviceCategory: z.string().min(1, 'Please select a service category.'),
@@ -135,7 +135,7 @@ export default function ContactForm({ defaultCategory = '', defaultService = '',
           <input
             id="cf-phone"
             type="tel"
-            placeholder="+91 98765 43210"
+            placeholder="+91 90306 36433"
             className={inputBase}
             aria-invalid={Boolean(errors.phone)}
             {...register('phone')}

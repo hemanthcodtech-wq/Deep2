@@ -435,7 +435,7 @@ export default function QuoteWizard() {
                   <input
                     id="qw-phone"
                     type="tel"
-                    placeholder="+91 98765 43210"
+                    placeholder="+91 90306 36433"
                     className={inputCls}
                     {...register('phone')}
                   />
