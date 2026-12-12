@@ -15,7 +15,7 @@ export default function Contact() {
     <PageTransition>
       <SeoHead
         title="Contact Us"
-        description="Have a question or need a deep cleaning service? Get in touch with PrimeDeepCleaning today."
+        description="Have a question or need a deep cleaning service? Get in touch with Vijay Laxmi Deep Cleaning today."
         schemas={[
           buildBreadcrumbSchema([
             { name: 'Home', path: '/' },
@@ -167,7 +167,7 @@ export default function Contact() {
                   Connect on Social Media
                 </div>
                 <p className="mt-1 mb-3.5 text-xs text-[#667085]">
-                  Follow PrimeDeepCleaning for cleaning guides, project updates, and hygiene tips.
+                  Follow Vijay Laxmi Deep Cleaning for cleaning guides, project updates, and hygiene tips.
                 </p>
                 <SocialLinks variant="light" />
               </div>
@@ -183,7 +183,7 @@ export default function Contact() {
           <div className="mt-5 overflow-hidden rounded-3xl border border-[#E4E7EC] bg-[#F5F7FA]">
             {mapEmbedUrl ? (
               <iframe
-                title="PrimeDeepCleaning Business Location"
+                title="Vijay Laxmi Deep Cleaning Business Location"
                 src={mapEmbedUrl}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"

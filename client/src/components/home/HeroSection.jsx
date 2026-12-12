@@ -178,7 +178,7 @@ export default function HeroSection() {
               >
                 Expert deep cleaning solutions for homes, offices, hospitals, industries and
                 commercial spaces. Experience a cleaner, fresher and more comfortable
-                environment with <strong className="font-semibold text-white">PrimeDeepCleaning</strong>.
+                environment with <strong className="font-semibold text-white">Vijay Laxmi Deep Cleaning</strong>.
               </motion.p>
 
               {/* 4 Service Highlights */}
@@ -317,7 +317,7 @@ export default function HeroSection() {
 
                   <img
                     src="/images/hero-specialist-cutout.png"
-                    alt="PrimeDeepCleaning specialist in navy and green uniform holding cleaning equipment"
+                    alt="Vijay Laxmi Deep Cleaning specialist in navy and green uniform holding cleaning equipment"
                     loading="eager"
                     fetchPriority="high"
                     className="relative z-10 -mt-10 -mb-32 h-[620px] w-auto max-w-none object-contain drop-shadow-[0_20px_35px_rgba(0,0,0,0.45)] xl:-mt-14 xl:-mb-36 xl:h-[670px]"
@@ -337,7 +337,7 @@ export default function HeroSection() {
         >
           <img
             src="/images/hero-specialist-cutout.png"
-            alt="PrimeDeepCleaning specialist in uniform"
+            alt="Vijay Laxmi Deep Cleaning specialist in uniform"
             loading="eager"
             fetchPriority="high"
             className="h-[390px] w-auto max-w-none object-contain drop-shadow-[0_14px_26px_rgba(0,0,0,0.45)] sm:h-[470px]"

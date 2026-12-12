@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import logoImg from '../../assets/logo.png';
+import flashLogoImg from '../../assets/flash.png';
 import { usePrefersReducedMotion } from '../../utils/motionConfig';
 
 const SESSION_KEY = 'pdc_splash_shown_v1';
@@ -60,7 +60,7 @@ export default function SplashScreen() {
           >
             <div className="pointer-events-none absolute -top-10 h-44 w-44 rounded-full bg-[#F0F9E7] blur-xl" />
 
-            {/* 300-900ms: Reveal PrimeDeepCleaning logo & brand mark */}
+            {/* 300-900ms: Reveal Vijay Laxmi Deep Cleaning logo & brand mark */}
             <motion.div
               initial={reduced ? { opacity: 1 } : { clipPath: 'inset(0% 100% 0% 0%)', opacity: 0.4 }}
               animate={{ clipPath: 'inset(0% 0% 0% 0%)', opacity: 1 }}
@@ -72,9 +72,9 @@ export default function SplashScreen() {
               className="relative z-10 flex flex-col items-center"
             >
               <img
-                src={logoImg}
-                alt="PrimeDeepCleaning"
-                className="h-20 w-auto object-contain sm:h-28"
+                src={flashLogoImg}
+                alt="Vijay Laxmi Deep Cleaning"
+                className="h-44 w-auto max-w-[85vw] object-contain sm:h-56 md:h-64"
               />
             </motion.div>
 

@@ -47,7 +47,7 @@ export default function Services() {
     <PageTransition>
       <SeoHead
         title="Our Deep Cleaning Services"
-        description="Comprehensive residential, commercial, industrial, and healthcare deep cleaning services by PrimeDeepCleaning."
+        description="Comprehensive residential, commercial, industrial, and healthcare deep cleaning services by Vijay Laxmi Deep Cleaning."
         schemas={[
           buildBreadcrumbSchema([
             { name: 'Home', path: '/' },

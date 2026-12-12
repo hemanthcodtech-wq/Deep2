@@ -54,7 +54,7 @@ export default function About() {
     <PageTransition>
       <SeoHead
         title="About Us"
-        description="Learn about PrimeDeepCleaning — a professional deep cleaning partner for homes, businesses, industries, and healthcare facilities."
+        description="Learn about Vijay Laxmi Deep Cleaning — a professional deep cleaning partner for homes, businesses, industries, and healthcare facilities."
         image="/images/about-team.jpg"
         schemas={[
           buildBreadcrumbSchema([
@@ -84,8 +84,8 @@ export default function About() {
                 as="span"
                 mode="words"
                 immediate
-                text="About PrimeDeepCleaning"
-                highlightWords={['PrimeDeepCleaning']}
+                text="About Vijay Laxmi Deep Cleaning"
+                highlightWords={['Deep', 'Cleaning']}
               />
             </h1>
             <p className="mt-4 text-body-fluid text-slate-200">
@@ -101,7 +101,7 @@ export default function About() {
           <div className="lg:col-span-6">
             <ImageReveal
               src="/images/about-team.jpg"
-              alt="PrimeDeepCleaning trained cleaning team"
+              alt="Vijay Laxmi Deep Cleaning trained cleaning team"
               className="aspect-[4/3] rounded-3xl shadow-lg"
               variant="curtain"
             />
@@ -116,7 +116,7 @@ export default function About() {
             </h2>
             <Reveal className="mt-5 space-y-4 text-body-fluid text-[#667085]">
               <p>
-                PrimeDeepCleaning was founded with a simple vision — to make spaces cleaner,
+                Vijay Laxmi Deep Cleaning was founded with a simple vision — to make spaces cleaner,
                 healthier and more comfortable for everyone.
               </p>
               <p>
@@ -193,7 +193,7 @@ export default function About() {
               Trained Specialists Led by Site Supervisors
             </h2>
             <p className="mt-4 text-body-fluid text-[#667085]">
-              Every PrimeDeepCleaning crew is deployed with clear role assignments—combining
+              Every Vijay Laxmi Deep Cleaning crew is deployed with clear role assignments—combining
               dusting, kitchen and bath detailing, upholstery care, and mechanised floor scrubbing
               under supervisor oversight.
             </p>
@@ -208,7 +208,7 @@ export default function About() {
             <div className="overflow-hidden rounded-3xl border border-[#E4E7EC] shadow-md">
               <img
                 src="/images/hero-specialist.jpg"
-                alt="PrimeDeepCleaning uniformed field specialist"
+                alt="Vijay Laxmi Deep Cleaning uniformed field specialist"
                 className="aspect-[16/10] w-full object-cover"
               />
             </div>

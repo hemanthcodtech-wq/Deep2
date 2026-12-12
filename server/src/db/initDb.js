@@ -26,7 +26,7 @@ export async function initDatabase() {
       video_json JSONB,
       gallery_json JSONB NOT NULL DEFAULT '[]'::jsonb,
       sections_json JSONB NOT NULL DEFAULT '[]'::jsonb,
-      author_json JSONB NOT NULL DEFAULT '{"name":"PrimeDeepCleaning Admin","role":"Editorial Desk"}'::jsonb,
+      author_json JSONB NOT NULL DEFAULT '{"name":"Vijay Laxmi Deep Cleaning Admin","role":"Editorial Desk"}'::jsonb,
       reading_time VARCHAR(40) NOT NULL DEFAULT '4 min read',
       published BOOLEAN NOT NULL DEFAULT TRUE,
       created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),

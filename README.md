@@ -1,6 +1,6 @@
-# PrimeDeepCleaning — Full-Stack Web Application
+# Vijay Laxmi Deep Cleaning — Full-Stack Web Application
 
-Full-stack website and Admin Blog CMS for **PrimeDeepCleaning**, organized into a clean two-folder workspace:
+Full-stack website and Admin Blog CMS for **Vijay Laxmi Deep Cleaning**, organized into a clean two-folder workspace:
 
 - `client/` — React 19 + Vite + Tailwind CSS + Framer Motion + GSAP + Lenis frontend
 - `server/` — Node.js + Express + Neon PostgreSQL (`pg`) backend with JWT + HttpOnly cookie admin auth, blog publishing, and enquiry/quote persistence
@@ -99,9 +99,9 @@ npm run build:client
 
 ## Production Deployment (Vercel)
 
-- **Frontend (`client/`)**: `https://deep2-xi.vercel.app/`
+- **Frontend (`client/`)**: `https://www.vijaylaxmideepcleaning.com/` (and `https://deep2-xi.vercel.app/`)
   - Root Directory: `client`
-  - Environment Variables: `VITE_API_BASE_URL=https://deep2-qpbx.vercel.app`, `VITE_SITE_URL=https://deep2-xi.vercel.app`
+  - Environment Variables: `VITE_API_BASE_URL=https://deep2-qpbx.vercel.app`, `VITE_SITE_URL=https://www.vijaylaxmideepcleaning.com`
 - **Backend (`server/`)**: `https://deep2-qpbx.vercel.app/`
   - Root Directory: `server` (uses `server/vercel.json` and `server/api/index.js`)
-  - Environment Variables: `DATABASE_URL`, `JWT_SECRET`, `CORS_ORIGIN=https://deep2-xi.vercel.app`, `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`, `CLOUDINARY_UPLOAD_FOLDER=primedeepcleaning`
+  - Environment Variables: `DATABASE_URL`, `JWT_SECRET`, `CORS_ORIGIN=https://www.vijaylaxmideepcleaning.com,https://vijaylaxmideepcleaning.com,https://deep2-xi.vercel.app`, `SITE_URL=https://www.vijaylaxmideepcleaning.com`, `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`, `CLOUDINARY_UPLOAD_FOLDER=primedeepcleaning`

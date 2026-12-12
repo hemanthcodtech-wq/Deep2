@@ -27,7 +27,7 @@ export default function SeoHead({
     : `${BUSINESS_CONFIG.brandName} | ${BUSINESS_CONFIG.primaryTagline}`;
   const metaDescription =
     description ||
-    'Professional residential, commercial, industrial, and healthcare deep cleaning services by PrimeDeepCleaning.';
+    'Professional residential, commercial, industrial, and healthcare deep cleaning services by Vijay Laxmi Deep Cleaning.';
   const canonicalUrl = buildCanonicalUrl(pathname);
   const fullImageUrl = image.startsWith('http')
     ? image

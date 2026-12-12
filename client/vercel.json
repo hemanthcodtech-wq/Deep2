@@ -1,11 +1,31 @@
 {
   "rewrites": [
     {
-      "source": "/(.*)",
+      "source": "/blog/:slug",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(WhatsApp|facebookexternalhit|Facebot|Twitterbot|LinkedInBot|TelegramBot|Slackbot|Discordbot|Pinterest|Embedly|Applebot|vkShare|redditbot|SkypeUriPreview|Iframely|Googlebot|bingbot).*"
+        }
+      ],
+      "destination": "https://deep2-qpbx.vercel.app/api/share/blog/:slug"
+    },
+    {
+      "source": "/((?!assets/|images/|videos/|favicon\\.svg|robots\\.txt|sitemap\\.xml|.*\\.[a-zA-Z0-9]+$).*)",
       "destination": "/index.html"
     }
   ],
   "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
     {
       "source": "/images/(.*)",
       "headers": [
@@ -21,6 +41,15 @@
         {
           "key": "Cache-Control",
           "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/index.html",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache, no-store, must-revalidate"
         }
       ]
     },

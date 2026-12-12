@@ -6,7 +6,7 @@ import { initDatabase } from './initDb.js';
 async function seedAdmin() {
   const email = (process.env.ADMIN_EMAIL || '').trim().toLowerCase();
   const password = process.env.ADMIN_PASSWORD || '';
-  const name = (process.env.ADMIN_NAME || 'PrimeDeepCleaning Admin').trim();
+  const name = (process.env.ADMIN_NAME || 'Vijay Laxmi Deep Cleaning Admin').trim();
 
   if (!email || !password || password.length < 8) {
     throw new Error(

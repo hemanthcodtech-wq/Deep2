@@ -29,7 +29,7 @@ function formatBlogRow(row) {
     video: row.video_json || null,
     gallery: Array.isArray(row.gallery_json) ? row.gallery_json : [],
     sections: Array.isArray(row.sections_json) ? row.sections_json : [],
-    author: row.author_json || { name: 'PrimeDeepCleaning Admin', role: 'Editorial Team' },
+    author: row.author_json || { name: 'Vijay Laxmi Deep Cleaning Admin', role: 'Editorial Team' },
     readingTime: row.reading_time || '4 min read',
     date: dateIso,
     dateFormatted,
@@ -133,7 +133,7 @@ router.post('/admin/blogs', requireAdmin, async (req, res, next) => {
 
     const d = parsed.data;
     const uniqueSlug = `${d.slug}-${Date.now().toString(36).slice(-4)}`;
-    const author = { name: req.adminUser.name || 'PrimeDeepCleaning Admin', role: 'Administrator' };
+    const author = { name: req.adminUser.name || 'Vijay Laxmi Deep Cleaning Admin', role: 'Administrator' };
 
     const { rows } = await query(
       `

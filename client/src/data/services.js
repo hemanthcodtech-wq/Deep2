@@ -200,7 +200,7 @@ export const SERVICES = [
     name: 'Villas and Independent Houses Deep Cleaning',
     shortName: 'Villas and Independent Houses',
     shortDescription: 'Bespoke multi-level deep cleaning for luxury villas, duplexes, and gated-community residences.',
-    intro: 'Villas and duplex residences feature double-height foyers, expansive glass walls, stone staircases, patios, and bespoke interiors. PrimeDeepCleaning crafts a tailored cleaning plan around your villa’s architecture and finishes.',
+    intro: 'Villas and duplex residences feature double-height foyers, expansive glass walls, stone staircases, patios, and bespoke interiors. Vijay Laxmi Deep Cleaning crafts a tailored cleaning plan around your villa’s architecture and finishes.',
     image: '/images/services/res-villa.jpg',
     highlights: ['Multi-Floor & Duplex Coverage', 'Patios, Decks & Glass', 'Tailored Surface Care'],
     whatIncluded: [

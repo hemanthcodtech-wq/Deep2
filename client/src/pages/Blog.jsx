@@ -17,6 +17,7 @@ import {
 import { BLOG_CATEGORIES, BLOG_PHOTO_GALLERY, BLOG_POSTS } from '../data/blogs';
 import { isAdminApiConfigured, loadDynamicBlogs } from '../api/adminApi';
 import Breadcrumbs from '../components/common/Breadcrumbs';
+import ShareBlogBar from '../components/blog/ShareBlogBar';
 import SeoHead from '../components/common/SeoHead';
 import PageTransition from '../components/animations/PageTransition';
 import TextReveal from '../components/animations/TextReveal';
@@ -167,7 +168,7 @@ export default function Blog() {
             </h1>
             <p className="mt-4 text-body-fluid text-slate-300">
               Cleaning tips, expert advice, video walkthroughs, and before-and-after photo stories
-              published directly by the PrimeDeepCleaning team.
+              published directly by the Vijay Laxmi Deep Cleaning team.
             </p>
           </div>
         </div>
@@ -254,11 +255,11 @@ export default function Blog() {
           {featuredPost && (
             <section className="border-b border-[#E4E7EC] bg-[#F5F7FA] py-10 sm:py-14">
               <div className="container-prime">
-                <article className="grid grid-cols-1 overflow-hidden rounded-3xl border border-[#E4E7EC] bg-white shadow-sm lg:grid-cols-12">
+                <article className="grid grid-cols-1 rounded-3xl border border-[#E4E7EC] bg-white shadow-sm lg:grid-cols-12">
                   <Link
                     to={`/blog/${featuredPost.slug}`}
                     data-cursor="View"
-                    className="relative block aspect-[16/10] w-full overflow-hidden lg:col-span-6 lg:aspect-auto"
+                    className="relative block aspect-[16/10] w-full overflow-hidden rounded-t-3xl lg:col-span-6 lg:aspect-auto lg:rounded-l-3xl lg:rounded-tr-none"
                   >
                     <img
                       src={featuredPost.image}
@@ -290,13 +291,16 @@ export default function Blog() {
                     <p className="mt-3 text-sm leading-relaxed text-[#667085] sm:text-base">
                       {featuredPost.excerpt}
                     </p>
-                    <Link
-                      to={`/blog/${featuredPost.slug}`}
-                      className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-[#268C08] hover:text-[#155D08]"
-                    >
-                      <span>Read Full Article</span>
-                      <ArrowRight className="h-4 w-4" />
-                    </Link>
+                    <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
+                      <Link
+                        to={`/blog/${featuredPost.slug}`}
+                        className="inline-flex items-center gap-2 text-sm font-semibold text-[#268C08] hover:text-[#155D08]"
+                      >
+                        <span>Read Full Article</span>
+                        <ArrowRight className="h-4 w-4" />
+                      </Link>
+                      <ShareBlogBar post={featuredPost} variant="compact" />
+                    </div>
                   </div>
                 </article>
               </div>
@@ -425,12 +429,12 @@ export default function Blog() {
                   {displayedPosts.map((post) => (
                     <article
                       key={post.id}
-                      className="group flex flex-col overflow-hidden rounded-2xl border border-[#E4E7EC] bg-white transition-all duration-300 hover:-translate-y-1 hover:border-[#268C08]/40 hover:shadow-xl"
+                      className="group flex flex-col rounded-2xl border border-[#E4E7EC] bg-white transition-all duration-300 hover:-translate-y-1 hover:border-[#268C08]/40 hover:shadow-xl"
                     >
                       <Link
                         to={`/blog/${post.slug}`}
                         data-cursor={post.isVideo ? 'Play' : 'View'}
-                        className="relative block aspect-[16/10] w-full shrink-0 overflow-hidden bg-[#F5F7FA]"
+                        className="relative block aspect-[16/10] w-full shrink-0 overflow-hidden rounded-t-2xl bg-[#F5F7FA]"
                       >
                         <img
                           src={post.image}
@@ -485,16 +489,19 @@ export default function Blog() {
                             <span>Read More</span>
                             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                           </Link>
-                          {post.isVideo && post.video?.src && (
-                            <button
-                              type="button"
-                              onClick={() => setActiveVideoPost(post)}
-                              className="inline-flex items-center gap-1 rounded-lg bg-[#F0F9E7] px-2.5 py-1 text-xs font-semibold text-[#155D08] hover:bg-[#268C08] hover:text-white"
-                            >
-                              <Play className="h-3 w-3 fill-current" />
-                              <span>Watch</span>
-                            </button>
-                          )}
+                          <div className="flex items-center gap-2">
+                            {post.isVideo && post.video?.src && (
+                              <button
+                                type="button"
+                                onClick={() => setActiveVideoPost(post)}
+                                className="inline-flex items-center gap-1 rounded-lg bg-[#F0F9E7] px-2.5 py-1 text-xs font-semibold text-[#155D08] hover:bg-[#268C08] hover:text-white"
+                              >
+                                <Play className="h-3 w-3 fill-current" />
+                                <span>Watch</span>
+                              </button>
+                            )}
+                            <ShareBlogBar post={post} variant="compact" />
+                          </div>
                         </div>
                       </div>
                     </article>

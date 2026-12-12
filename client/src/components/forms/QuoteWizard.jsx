@@ -596,7 +596,7 @@ export default function QuoteWizard() {
                           </a>
                           <a
                             href={getWhatsAppUrl(
-                              `Hello PrimeDeepCleaning, I need a quote for ${
+                              `Hello Vijay Laxmi Deep Cleaning, I need a quote for ${
                                 selectedServiceObj?.shortName || values.category
                               } (${values.propertySize}, ${values.location}).`
                             )}

@@ -11,14 +11,14 @@ export default function BrandLogo({ onDark = false, size = 'md', className = '' 
   return (
     <Link
       to="/"
-      aria-label="PrimeDeepCleaning Home"
+      aria-label="Vijay Laxmi Deep Cleaning Home"
       className={`inline-flex items-center rounded-xl transition-all duration-300 ${
         onDark ? 'bg-white/95 px-2.5 py-1 shadow-sm' : ''
       } ${className}`}
     >
       <img
         src={logoImg}
-        alt="PrimeDeepCleaning logo"
+        alt="Vijay Laxmi Deep Cleaning logo"
         className={`${heightMap[size] || heightMap.md} w-auto object-contain`}
       />
     </Link>

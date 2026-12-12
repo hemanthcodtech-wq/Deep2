@@ -79,7 +79,7 @@ export default function FloatingActions() {
         {/* Call Floating Button */}
         <a
           href={BUSINESS_CONFIG.contact.phoneHref}
-          aria-label="Call PrimeDeepCleaning"
+          aria-label="Call Vijay Laxmi Deep Cleaning"
           className="group relative flex h-12 w-12 items-center justify-center rounded-full bg-[#061C35] text-white shadow-lg transition-all duration-200 hover:scale-105 hover:bg-[#073B70]"
         >
           <Phone className="h-5 w-5" />

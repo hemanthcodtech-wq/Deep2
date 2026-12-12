@@ -110,7 +110,7 @@ export default function WhyChooseSection() {
       <div className="container-prime relative z-10">
         <div className="mx-auto max-w-2xl text-center">
           <span className="inline-block text-xs font-bold tracking-[0.16em] text-[#8CD923] uppercase">
-            Why Choose PrimeDeepCleaning?
+            Why Choose Vijay Laxmi Deep Cleaning?
           </span>
           <TextReveal
             as="h2"

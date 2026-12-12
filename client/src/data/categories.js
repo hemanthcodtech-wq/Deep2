@@ -80,7 +80,7 @@ export const SERVICE_CATEGORIES = [
     heroDescription:
       'Consistent, presentation-ready commercial deep cleaning tailored to corporate offices, IT parks, hospitality venues, restaurants, and educational institutions.',
     overview:
-      'High-footfall commercial environments demand more than routine janitorial upkeep. PrimeDeepCleaning delivers structured deep cleaning for reception lobbies, workstations, meeting rooms, commercial dining areas, and campuses—scheduled during off-hours or weekends so your operations continue uninterrupted.',
+      'High-footfall commercial environments demand more than routine janitorial upkeep. Vijay Laxmi Deep Cleaning delivers structured deep cleaning for reception lobbies, workstations, meeting rooms, commercial dining areas, and campuses—scheduled during off-hours or weekends so your operations continue uninterrupted.',
     image: '/images/service-commercial.jpg',
     iconName: 'Building2',
     popularServices: [
@@ -151,7 +151,7 @@ export const SERVICE_CATEGORIES = [
     heroDescription:
       'Structured industrial cleaning for factories, manufacturing bays, warehouses, and godowns, planned around site safety rules and operational schedules.',
     overview:
-      'Industrial floors, high-bay shelving, loading docks, and storage bays accumulate heavy dust, oil tracks, and packaging residue. Subject to site assessment and facility safety requirements, PrimeDeepCleaning deploys trained crews and heavy-duty scrubbing and vacuum equipment to restore clean, orderly industrial workspaces.',
+      'Industrial floors, high-bay shelving, loading docks, and storage bays accumulate heavy dust, oil tracks, and packaging residue. Subject to site assessment and facility safety requirements, Vijay Laxmi Deep Cleaning deploys trained crews and heavy-duty scrubbing and vacuum equipment to restore clean, orderly industrial workspaces.',
     image: '/images/service-industrial.jpg',
     iconName: 'Factory',
     popularServices: [
@@ -267,7 +267,7 @@ export const SERVICE_CATEGORIES = [
     ],
     faqs: [
       {
-        question: 'Does PrimeDeepCleaning perform surgical sterilisation or biomedical waste disposal?',
+        question: 'Does Vijay Laxmi Deep Cleaning perform surgical sterilisation or biomedical waste disposal?',
         answer:
           'No. We provide thorough general environmental deep cleaning of waiting lounges, corridors, admin offices, restrooms, and non-sterile surfaces, subject to facility protocols. Biomedical waste handling and clinical sterilisation remain the responsibility of authorised hospital personnel.',
       },

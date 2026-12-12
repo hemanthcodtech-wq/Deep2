@@ -44,7 +44,7 @@ export default function Terms() {
       icon: FileCheck2,
       title: 'Service Quotations',
       paragraphs: [
-        'All quotations issued by PrimeDeepCleaning are tailored estimates prepared from the property size, sector category, and condition details shared during enquiry, photo review, or site inspection.',
+        'All quotations issued by Vijay Laxmi Deep Cleaning are tailored estimates prepared from the property size, sector category, and condition details shared during enquiry, photo review, or site inspection.',
         'If actual on-site conditions differ materially from the initial description (for example, post-construction cement/paint residue or additional rooms), our supervisor will discuss any revised scope and pricing with you before proceeding.',
       ],
     },
@@ -122,7 +122,7 @@ export default function Terms() {
     <>
       <SeoHead
         title="Terms and Conditions"
-        description="Terms and Conditions governing quotations, booking conditions, cancellations, customer responsibilities, and service limitations at PrimeDeepCleaning."
+        description="Terms and Conditions governing quotations, booking conditions, cancellations, customer responsibilities, and service limitations at Vijay Laxmi Deep Cleaning."
         schemas={[
           buildBreadcrumbSchema([
             { name: 'Home', path: '/' },

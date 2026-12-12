@@ -10,11 +10,9 @@ import {
   Clock,
   Film,
   Images,
-  Share2,
   User,
   X,
 } from 'lucide-react';
-import toast from 'react-hot-toast';
 import { BLOG_POSTS, getBlogBySlug, getRelatedBlogs } from '../data/blogs';
 import {
   fetchPublicBlogBySlug,
@@ -22,6 +20,7 @@ import {
   isAdminApiConfigured,
 } from '../api/adminApi';
 import Breadcrumbs from '../components/common/Breadcrumbs';
+import ShareBlogBar from '../components/blog/ShareBlogBar';
 import SeoHead from '../components/common/SeoHead';
 import PageTransition from '../components/animations/PageTransition';
 import NotFound from './NotFound';
@@ -106,24 +105,6 @@ export default function BlogDetails() {
       ? relatedPosts
       : BLOG_POSTS.filter((p) => p.slug !== post.slug).slice(0, 3);
 
-  const handleShare = async () => {
-    const url = window.location.href;
-    if (navigator.share) {
-      try {
-        await navigator.share({ title: post.title, url });
-        return;
-      } catch {
-        // fallback to clipboard
-      }
-    }
-    try {
-      await navigator.clipboard.writeText(url);
-      toast.success('Article link copied to clipboard.');
-    } catch {
-      toast.error('Unable to copy link.');
-    }
-  };
-
   return (
     <PageTransition>
       <SeoHead
@@ -172,14 +153,10 @@ export default function BlogDetails() {
                 <Clock className="h-4 w-4 text-[#8CD923]" />
                 <span>{post.readingTime}</span>
               </span>
-              <button
-                type="button"
-                onClick={handleShare}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-white/20 px-3 py-1.5 text-xs font-semibold text-white hover:bg-white/10"
-              >
-                <Share2 className="h-3.5 w-3.5 text-[#8CD923]" />
-                <span>Share</span>
-              </button>
+            </div>
+
+            <div className="mt-6">
+              <ShareBlogBar post={post} variant="bar" onDark />
             </div>
           </div>
         </div>
@@ -346,10 +323,18 @@ export default function BlogDetails() {
                 </section>
               )}
 
+              {/* Article Share Card */}
+              <div className="rounded-2xl border border-[#E4E7EC] bg-[#F5F7FA] p-5 sm:p-6">
+                <p className="mb-3 font-display text-sm font-bold text-[#061C35]">
+                  Found this guide helpful? Share it with your friends or colleagues:
+                </p>
+                <ShareBlogBar post={post} variant="bar" />
+              </div>
+
               {/* Service CTA Box */}
               <div className="rounded-3xl bg-[#061C35] p-7 text-white sm:p-8">
                 <span className="text-xs font-bold tracking-wider text-[#8CD923] uppercase">
-                  PrimeDeepCleaning Services
+                  Vijay Laxmi Deep Cleaning Services
                 </span>
                 <h3 className="mt-2 font-display text-2xl font-bold text-white">
                   Book Professional Deep Cleaning Today

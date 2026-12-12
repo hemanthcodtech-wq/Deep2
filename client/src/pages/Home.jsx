@@ -22,7 +22,7 @@ export default function Home() {
     <PageTransition>
       <SeoHead
         title="Professional Deep Cleaning Services"
-        description="Expert deep cleaning solutions for homes, offices, hospitals, industries and commercial spaces by PrimeDeepCleaning. Cleaner Spaces. Healthier Living."
+        description="Expert deep cleaning solutions for homes, offices, hospitals, industries and commercial spaces by Vijay Laxmi Deep Cleaning. Cleaner Spaces. Healthier Living."
         schemas={[buildLocalBusinessSchema()]}
       />
 
@@ -35,10 +35,10 @@ export default function Home() {
       {/* Section 03: Our Cleaning Services */}
       <ServicesBentoSection />
 
-      {/* Section 04: About PrimeDeepCleaning */}
+      {/* Section 04: About Vijay Laxmi Deep Cleaning */}
       <AboutSplitSection />
 
-      {/* Section 05: Why Choose PrimeDeepCleaning? */}
+      {/* Section 05: Why Choose Vijay Laxmi Deep Cleaning? */}
       <WhyChooseSection />
 
       {/* Horizontal Equipment & Standards Showcase */}
@@ -54,7 +54,7 @@ export default function Home() {
             <TextReveal
               as="h2"
               mode="words"
-              text="See the Prime Difference"
+              text="See the Vijay Laxmi Difference"
               className="mt-2 font-display text-section-heading font-extrabold text-[#061C35]"
             />
             <Reveal delay={0.1}>

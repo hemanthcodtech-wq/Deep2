@@ -73,7 +73,7 @@ export default function AdminLogin() {
     <div className="flex min-h-screen flex-col bg-[#F5F7FA] lg:grid lg:grid-cols-12">
       <SeoHead
         title="Admin Login"
-        description="Restricted administrator sign-in portal for PrimeDeepCleaning."
+        description="Restricted administrator sign-in portal for Vijay Laxmi Deep Cleaning."
         noIndex
       />
 
@@ -102,7 +102,7 @@ export default function AdminLogin() {
             <span>Admin Only Access</span>
           </span>
           <h1 className="mt-4 font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
-            PrimeDeepCleaning <span className="text-[#8CD923]">Admin Portal</span>
+            Vijay Laxmi Deep Cleaning <span className="text-[#8CD923]">Admin Portal</span>
           </h1>
           <p className="mt-3 max-w-md text-sm leading-relaxed text-slate-300">
             Restricted management workspace for publishing customer blog posts, photo galleries,

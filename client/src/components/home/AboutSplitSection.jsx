@@ -22,7 +22,7 @@ export default function AboutSplitSection() {
               <div className="col-span-8">
                 <ImageReveal
                   src="/images/about-team.jpg"
-                  alt="PrimeDeepCleaning professional cleaning crew"
+                  alt="Vijay Laxmi Deep Cleaning professional cleaning crew"
                   className="aspect-[4/4.6] rounded-3xl shadow-lg"
                   variant="curtain"
                 />
@@ -73,7 +73,7 @@ export default function AboutSplitSection() {
 
             <Reveal delay={0.1} className="mt-5 space-y-4 text-body-fluid text-[#667085]">
               <p>
-                PrimeDeepCleaning was founded with a simple vision — to make spaces cleaner,
+                Vijay Laxmi Deep Cleaning was founded with a simple vision — to make spaces cleaner,
                 healthier and more comfortable for everyone.
               </p>
               <p>

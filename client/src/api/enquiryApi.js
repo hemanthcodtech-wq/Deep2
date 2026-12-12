@@ -22,7 +22,7 @@ function sendBestEffortWebhook(endpoint, payload) {
 
 export function buildContactWhatsAppUrl(values, categoryLabel, serviceLabel) {
   const lines = [
-    '*New Cleaning Enquiry — PrimeDeepCleaning*',
+    '*New Cleaning Enquiry — Vijay Laxmi Deep Cleaning*',
     '',
     `*Name:* ${values.fullName}`,
     `*Phone:* ${values.phone}`,
@@ -38,7 +38,7 @@ export function buildContactWhatsAppUrl(values, categoryLabel, serviceLabel) {
 
 export function buildQuoteWhatsAppUrl(values, categoryLabel, serviceLabel) {
   const lines = [
-    '*New Quotation Request — PrimeDeepCleaning*',
+    '*New Quotation Request — Vijay Laxmi Deep Cleaning*',
     '',
     `*Service Category:* ${categoryLabel || values.category}`,
     `*Specific Service:* ${serviceLabel || values.specificService}`,

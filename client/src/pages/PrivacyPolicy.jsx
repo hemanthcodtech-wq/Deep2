@@ -45,7 +45,7 @@ export default function PrivacyPolicy() {
       icon: Database,
       title: 'Information Collection',
       paragraphs: [
-        'When you submit a contact enquiry or quotation request on PrimeDeepCleaning, we collect only the details you voluntarily enter so our team can respond accurately.',
+        'When you submit a contact enquiry or quotation request on Vijay Laxmi Deep Cleaning, we collect only the details you voluntarily enter so our team can respond accurately.',
       ],
       bullets: [
         'Contact details: Full name, mobile phone number, and email address',
@@ -113,7 +113,7 @@ export default function PrivacyPolicy() {
     <>
       <SeoHead
         title="Privacy Policy"
-        description="Privacy Policy explaining how PrimeDeepCleaning collects, protects, and uses customer enquiry and quotation details."
+        description="Privacy Policy explaining how Vijay Laxmi Deep Cleaning collects, protects, and uses customer enquiry and quotation details."
         schemas={[
           buildBreadcrumbSchema([
             { name: 'Home', path: '/' },
@@ -127,7 +127,7 @@ export default function PrivacyPolicy() {
         badgeLabel="Privacy & Data Protection"
         title="Privacy Policy"
         highlightWords={['Policy']}
-        subtitle="Clear, transparent principles explaining how PrimeDeepCleaning handles customer enquiries, quotation details, and personal information."
+        subtitle="Clear, transparent principles explaining how Vijay Laxmi Deep Cleaning handles customer enquiries, quotation details, and personal information."
         lastUpdated="December 2026"
         reviewNotice="Business-specific retention durations, registered legal entity address, and governing jurisdiction clauses are marked for final approval prior to production launch."
         summaryCards={summaryCards}

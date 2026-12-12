@@ -261,7 +261,7 @@ export default function LegalPageLayout({
                     </a>
                   </div>
                   <a
-                    href={getWhatsAppUrl('Hello PrimeDeepCleaning, I have a question regarding your website policies.')}
+                    href={getWhatsAppUrl('Hello Vijay Laxmi Deep Cleaning, I have a question regarding your website policies.')}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#268C08] px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#155D08]"

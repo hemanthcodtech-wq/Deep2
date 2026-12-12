@@ -26,7 +26,7 @@ export default function FinalCtaBanner() {
                 Schedule Your Deep Clean
               </span>
               <h2 className="mt-4 font-display text-page-heading font-extrabold text-white">
-                Your Space Deserves a <span className="text-[#8CD923]">Prime Clean.</span>
+                Your Space Deserves a <span className="text-[#8CD923]">Spotless Clean.</span>
               </h2>
               <p className="mx-auto mt-4 max-w-xl text-body-fluid text-slate-200">
                 Tell us your cleaning requirements and discover a suitable cleaning solution for

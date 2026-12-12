@@ -9,6 +9,7 @@ import adminAuthRoutes from './routes/adminAuth.js';
 import blogRoutes from './routes/blogs.js';
 import enquiryRoutes from './routes/enquiries.js';
 import uploadRoutes from './routes/uploads.js';
+import shareRoutes from './routes/share.js';
 import { isCloudinaryConfigured } from './config/cloudinary.js';
 
 const app = express();
@@ -16,6 +17,8 @@ const PORT = Number(process.env.PORT || 5050);
 const DEFAULT_ORIGINS = [
   'http://localhost:5173',
   'http://localhost:4173',
+  'https://www.vijaylaxmideepcleaning.com',
+  'https://vijaylaxmideepcleaning.com',
   'https://deep2-xi.vercel.app',
 ];
 
@@ -30,7 +33,8 @@ function isOriginAllowed(origin) {
   if (!origin) return true;
   const normalized = origin.replace(/\/+$/, '');
   if (allowedOrigins.has(normalized)) return true;
-  // Support Vercel preview deployments for this frontend project
+  // Support Vercel preview deployments and subdomains of vijaylaxmideepcleaning.com
+  if (/^https:\/\/([a-z0-9-]+\.)?vijaylaxmideepcleaning\.com$/i.test(normalized)) return true;
   if (/^https:\/\/deep2-[a-z0-9-]+\.vercel\.app$/i.test(normalized)) return true;
   return false;
 }
@@ -82,9 +86,9 @@ app.use('/api', async (_req, _res, next) => {
 app.get('/', (_req, res) => {
   res.json({
     success: true,
-    service: 'PrimeDeepCleaning Backend API',
+    service: 'Vijay Laxmi Deep Cleaning Backend API',
     status: 'ok',
-    frontend: 'https://deep2-xi.vercel.app',
+    frontend: process.env.SITE_URL || 'https://www.vijaylaxmideepcleaning.com',
     health: '/api/health',
   });
 });
@@ -106,6 +110,7 @@ app.get('/api/health', async (_req, res) => {
 
 app.use('/api/admin', adminAuthRoutes);
 app.use('/api/admin/uploads', uploadRoutes);
+app.use('/api/share', shareRoutes);
 app.use('/api', blogRoutes);
 app.use('/api', enquiryRoutes);
 
@@ -125,7 +130,7 @@ if (!process.env.VERCEL) {
   ensureDatabaseInitialized()
     .then(() => {
       const server = app.listen(PORT, () => {
-        console.log(`PrimeDeepCleaning server listening on http://localhost:${PORT}`);
+        console.log(`Vijay Laxmi Deep Cleaning server listening on http://localhost:${PORT}`);
       });
       server.on('error', (err) => {
         if (err.code === 'EADDRINUSE') {

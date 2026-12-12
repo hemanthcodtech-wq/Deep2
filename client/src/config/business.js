@@ -1,12 +1,12 @@
 /**
- * Central Business Configuration for PrimeDeepCleaning.
+ * Central Business Configuration for Vijay Laxmi Deep Cleaning.
  * Update verified contact details, locations, hours, and confirmed metrics here.
  */
 export const BUSINESS_CONFIG = {
-  brandName: 'PrimeDeepCleaning',
+  brandName: 'Vijay Laxmi Deep Cleaning',
   primaryTagline: 'Professional Deep Cleaning Services',
   secondaryTagline: 'Cleaner Spaces. Healthier Living.',
-  domain: (import.meta.env.VITE_SITE_URL || 'https://deep2-xi.vercel.app').replace(/\/+$/, ''),
+  domain: (import.meta.env.VITE_SITE_URL || 'https://www.vijaylaxmideepcleaning.com').replace(/\/+$/, ''),
   offersFreeQuote: true,
 
   // Contact details marked as sample placeholders until confirmed by client
@@ -15,9 +15,9 @@ export const BUSINESS_CONFIG = {
     phoneHref: 'tel:+919876543210',
     whatsappNumber: '919876543210',
     whatsappMessage:
-      'Hello PrimeDeepCleaning, I would like to enquire about deep cleaning services.',
-    email: 'hello@primedeepcleaning.com',
-    addressLine1: 'Suite 402, Prime Business Centre',
+      'Hello Vijay Laxmi Deep Cleaning, I would like to enquire about deep cleaning services.',
+    email: 'hello@vijaylaxmideepcleaning.com',
+    addressLine1: 'Suite 402, MG Business Centre',
     addressLine2: 'MG Road, Bengaluru, Karnataka 560001',
     city: 'Bengaluru',
     state: 'Karnataka',

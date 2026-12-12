@@ -78,7 +78,7 @@ export const BLOG_POSTS = [
       },
     ],
     author: {
-      name: 'PrimeDeepCleaning Editorial Team',
+      name: 'Vijay Laxmi Deep Cleaning Editorial Team',
       role: 'Residential Hygiene Specialists',
     },
     excerpt:
@@ -164,7 +164,7 @@ export const BLOG_POSTS = [
       },
     ],
     author: {
-      name: 'PrimeDeepCleaning Editorial Team',
+      name: 'Vijay Laxmi Deep Cleaning Editorial Team',
       role: 'Upholstery Care Desk',
     },
     excerpt:
@@ -225,7 +225,7 @@ export const BLOG_POSTS = [
       },
     ],
     author: {
-      name: 'PrimeDeepCleaning Operations',
+      name: 'Vijay Laxmi Deep Cleaning Operations',
       role: 'Field Supervision Team',
     },
     excerpt:
@@ -294,7 +294,7 @@ export const BLOG_POSTS = [
       },
     ],
     author: {
-      name: 'PrimeDeepCleaning Commercial Desk',
+      name: 'Vijay Laxmi Deep Cleaning Commercial Desk',
       role: 'Facility Services',
     },
     excerpt:
@@ -343,7 +343,7 @@ export const BLOG_POSTS = [
       },
     ],
     author: {
-      name: 'PrimeDeepCleaning Operations',
+      name: 'Vijay Laxmi Deep Cleaning Operations',
       role: 'Facility Hygiene Standards',
     },
     excerpt:
@@ -403,7 +403,7 @@ export const BLOG_POSTS = [
       },
     ],
     author: {
-      name: 'PrimeDeepCleaning Training Team',
+      name: 'Vijay Laxmi Deep Cleaning Training Team',
       role: 'Process Demonstration',
     },
     excerpt:

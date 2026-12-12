@@ -237,7 +237,7 @@ export default function ContactForm({ defaultCategory = '', defaultService = '',
             <Link to="/privacy-policy" className="font-semibold text-[#073B70] underline">
               Privacy Policy
             </Link>{' '}
-            and consent to PrimeDeepCleaning contacting me regarding this enquiry.
+            and consent to Vijay Laxmi Deep Cleaning contacting me regarding this enquiry.
           </span>
         </label>
         {errors.consent && <p className="mt-1 text-xs text-red-600">{errors.consent.message}</p>}
